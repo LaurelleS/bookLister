@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Save, X } from 'lucide-react';
+import { API_URL } from '../config';
 
 export default function AddBookPage({ onAdd, onNavigate }) {
   const [formData, setFormData] = useState({
@@ -53,7 +54,7 @@ export default function AddBookPage({ onAdd, onNavigate }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch('http://localhost:8000/api/books/', {
+      const response = await fetch(`${API_URL}/books/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

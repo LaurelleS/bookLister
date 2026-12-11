@@ -3,6 +3,7 @@ import { Plus, Home } from 'lucide-react';
 import HomePage from './pages/HomePage';
 import BooksListPage from './pages/BooksListPage';
 import AddBookPage from './pages/AddBookPage';
+import { API_URL } from './config';
 import './index.css';
 
 export default function App() {
@@ -17,7 +18,7 @@ export default function App() {
   const fetchBooks = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:8000/api/books/');
+      const response = await fetch(`${API_URL}/books/`);
       const data = await response.json();
       setBooks(data);
     } catch (error) {
