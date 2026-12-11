@@ -1,4 +1,9 @@
 env_techx/
 _pycache_/
 *.pyc
-
+.env
+venv/
+node_modules/
+dist/
+staticfiles/
+books/
