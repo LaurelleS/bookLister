@@ -18,15 +18,17 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 from django.contrib import admin
-from django.urls import path
-from book_app.views import home
-from book_app.views import allbooks
-from book_app.views import addBook
-from book_app.views import viewBook
-from book_app.views import deleteBook
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from book_app.views import home, allbooks, addBook, viewBook, deleteBook, BookViewSet
+
+# REST API Router
+router = DefaultRouter()
+router.register(r'books', BookViewSet, basename='book')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/', include(router.urls)),
     path('', home, name='home'),
     path('allbooks/', allbooks, name='allbooks'),
     path('add/', addBook, name='addBook'),

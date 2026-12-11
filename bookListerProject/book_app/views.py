@@ -1,8 +1,16 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from rest_framework import viewsets
 from .models import Book
 from .forms import GenreForm
 from .forms import StatusForm
 from .forms import BookForm
+from .serializers import BookSerializer
+
+
+class BookViewSet(viewsets.ModelViewSet):
+    queryset = Book.objects.all()
+    serializer_class = BookSerializer
+
 
 def home(request):
     recents = Book.objects.order_by('-id')[:5]

@@ -20,7 +20,7 @@ export default function App() {
     try {
       const response = await fetch(`${API_URL}/books/`);
       const data = await response.json();
-      setBooks(data);
+      setBooks(data.results || data);
     } catch (error) {
       console.error('Error fetching books:', error);
     } finally {
