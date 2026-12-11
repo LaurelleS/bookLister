@@ -2,13 +2,14 @@ import React from 'react';
 import { ChevronRight, Zap } from 'lucide-react';
 import BookCard from '../components/BookCard';
 
-export default function HomePage({ books, onNavigate }) {
-  const recentBooks = books.slice(0, 5);
+export default function HomePage({ books = [], onNavigate }) {
+  const bookArray = Array.isArray(books) ? books : [];
+  const recentBooks = bookArray.slice(0, 5);
 
   const stats = [
-    { label: 'Total Books', value: books.length },
-    { label: 'Reading', value: books.filter(b => b.status === 'Reading').length },
-    { label: 'Completed', value: books.filter(b => b.status === 'Done').length },
+    { label: 'Total Books', value: bookArray.length },
+    { label: 'Reading', value: bookArray.filter(b => b.status === 'Reading').length },
+    { label: 'Completed', value: bookArray.filter(b => b.status === 'Done').length },
   ];
 
   return (
